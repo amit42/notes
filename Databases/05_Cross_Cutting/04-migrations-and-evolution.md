@@ -96,7 +96,7 @@ If you ship this and *then* the code change, every request to the old code crash
 
 The safe pattern is **expand-contract** (sometimes called parallel-change):
 
-```
+```sql
 Step 1 (Expand):
   ALTER TABLE Users ADD COLUMN Name VARCHAR(100);
   UPDATE Users SET Name = UserName;

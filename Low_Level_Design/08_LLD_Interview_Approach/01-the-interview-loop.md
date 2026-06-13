@@ -23,7 +23,7 @@ Convert the one-line problem into a numbered R1..Rn list. Confirm it with the in
 
 ### The checklist
 
-(From [Gathering Requirements](../02_OOD_Process/02-gathering-requirements.md).)
+(From [Gathering Requirements](../03_OOD_Process/02-gathering-requirements.md).)
 
 - Scope (single instance vs. multi-tenant; online vs. offline).
 - Actors (human roles + the System actor).
@@ -83,7 +83,7 @@ Validate the class diagram by tracing one or two key use cases as sequence or ac
 
 ### Method
 
-For each, draw lifelines for the participating classes and message arrows for the calls. See [Sequence Diagrams](../03_UML_and_Diagrams/02-sequence-diagrams.md).
+For each, draw lifelines for the participating classes and message arrows for the calls. See [Sequence Diagrams](../04_UML_and_Diagrams/02-sequence-diagrams.md).
 
 ### Habits
 
@@ -99,7 +99,7 @@ Show judgement: what patterns apply, what could be different, what the next chan
 
 ### Topics to volunteer
 
-- **Patterns.** "Booking lifecycle is a small State machine; I'd use an enum + transition methods in code." (See [Patterns in Practice](../02_OOD_Process/04-patterns-in-practice.md).)
+- **Patterns.** "Booking lifecycle is a small State machine; I'd use an enum + transition methods in code." (See [Patterns in Practice](../03_OOD_Process/04-patterns-in-practice.md).)
 - **Trade-offs you considered.** "I split `Book` and `BookItem` because their lifecycles differ; one is bibliographic, one is physical."
 - **Extension points.** "If we wanted to add e-books, I'd subclass `BookItem` into `EBookItem` with a different return flow — no other class would change."
 - **Things you deliberately omitted.** "I haven't modelled multi-branch libraries; that would require a `Branch` class that owns racks."
@@ -146,7 +146,7 @@ You will get stuck. Habits for getting un-stuck:
 If you have weeks-to-months to prepare:
 
 - **Read this tome cover to cover.** Internalise the principles and process.
-- **Read the [Software Design Patterns](../../Software_Design_Patterns/) tome.** Especially the eight highest-frequency patterns from [Patterns in Practice](../02_OOD_Process/04-patterns-in-practice.md).
+- **Read the [Software Design Patterns](../02_Design_Patterns/00_Index.md) tome.** Especially the eight highest-frequency patterns from [Patterns in Practice](../03_OOD_Process/04-patterns-in-practice.md).
 - **Practice all 12 case studies** in chapters 4-6. Don't just read; actually draw the diagrams. Pause partway through each and try to complete it on your own.
 - **Mock with a friend.** Or record yourself talking through a problem; play it back and critique.
 - **Pick two languages and stay fluent.** Most candidates use Java; Python is also accepted. Don't switch mid-interview.
@@ -155,8 +155,8 @@ If you have weeks-to-months to prepare:
 
 If the interview is tomorrow:
 
-- **Re-read this chapter and [The Design Loop](../02_OOD_Process/01-the-design-loop.md).**
-- **Review the [eight common patterns](../02_OOD_Process/04-patterns-in-practice.md).** Know the trigger phrases that suggest each one.
+- **Re-read this chapter and [The Design Loop](../03_OOD_Process/01-the-design-loop.md).**
+- **Review the [eight common patterns](../03_OOD_Process/04-patterns-in-practice.md).** Know the trigger phrases that suggest each one.
 - **Skim three case studies in the same family as expected questions** (e.g., if you expect a booking-style question, skim Library, Hotel, Movie).
 - **Sleep.** Tired candidates make worse calls than rested ones.
 

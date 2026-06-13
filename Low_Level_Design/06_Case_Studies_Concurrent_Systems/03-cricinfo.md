@@ -315,4 +315,4 @@ public class StatUpdater {
 | Wickets and runs | Separate entities attached to `Ball` |
 | Patterns | Composite-like, Observer, Strategy (match rules) |
 
-Next: [Case Studies — Games](../06_Case_Studies_Games/01-chess.md).
+Next: [Case Studies — Games](../07_Case_Studies_Games/01-chess.md).

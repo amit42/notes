@@ -212,4 +212,4 @@ This is more code but unavoidable for video uploads, large datasets, etc.
 
 S3 presigned uploads are one of those AWS patterns that looks like a workaround and is in fact the *intended* design. Reach for it any time a client uploads anything larger than a JSON body — it's a faster, cheaper, more reliable system than running bytes through Lambda.
 
-Next: [§6 — CI/CD and GitOps](../06_CICD_and_GitOps/) for the deploy-pipeline side of serverless.
+Next: [§6 — CI/CD and GitOps](../06_CICD_and_GitOps/01-cicd-mental-model.md) for the deploy-pipeline side of serverless.

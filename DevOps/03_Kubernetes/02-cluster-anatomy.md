@@ -119,7 +119,7 @@ Implications:
 
 Almost everything you do in K8s is via `kubectl`. The pattern:
 
-```
+```bash
    kubectl <verb> <resource> [name] [flags]
 ```
 

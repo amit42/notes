@@ -12,7 +12,7 @@ DRY is **not** "never type the same characters twice". It's about *knowledge dup
 
 ### When DRY applies
 
-```
+```java
 // Bad — the same business rule (overdue policy) lives in three places
 class Fine {
     boolean isOverdue(Date due) {
@@ -81,7 +81,7 @@ KISS is the principle that simpler designs are better than clever ones. A design
 
 A junior engineer wants to design a "fee calculator" for the parking lot. Their first design:
 
-```
+```java
 interface FeeRule { double apply(Vehicle v, Duration d, Context c); }
 class HourlyRule implements FeeRule { ... }
 class WeekendRule implements FeeRule { ... }

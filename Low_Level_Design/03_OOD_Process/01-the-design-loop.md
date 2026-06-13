@@ -70,7 +70,7 @@ Once you have requirements, the next move is to extract two things:
 
 Each use case maps to one or more high-level methods in the eventual class model. Use cases are typically labelled as verbs ("Book a Room"), where actors are nouns ("Receptionist").
 
-The artefact for this step is a **use-case diagram** — actors on the perimeter, use cases as ellipses inside the system boundary, lines connecting who does what. We cover the [diagramming](../03_UML_and_Diagrams/04-use-case-diagrams.md) in Chapter 3.
+The artefact for this step is a **use-case diagram** — actors on the perimeter, use cases as ellipses inside the system boundary, lines connecting who does what. We cover the [diagramming](../04_UML_and_Diagrams/04-use-case-diagrams.md) in Chapter 4.
 
 Example (Hotel Management):
 
@@ -136,7 +136,7 @@ We dedicate the [identifying classes](./03-identifying-classes-and-relationships
 
 ### The artefact: class diagram
 
-The class diagram is the design's centre of gravity. Every box is a class with its key attributes and methods; lines describe relationships and multiplicities. ASCII rendering is covered in Chapter 3.1.
+The class diagram is the design's centre of gravity. Every box is a class with its key attributes and methods; lines describe relationships and multiplicities. ASCII rendering is covered in Chapter 4.1.
 
 ## Step 4 — Walk through interactions
 
@@ -154,13 +154,13 @@ The two complementary diagrams:
 - **Sequence diagram** — lifelines + horizontal messages. Best for object-to-object interactions.
 - **Activity diagram** — decision/action flow. Best for control-flow with branches and joins.
 
-These are covered in [03_UML_and_Diagrams](../03_UML_and_Diagrams/02-sequence-diagrams.md).
+These are covered in [03_UML_and_Diagrams](../04_UML_and_Diagrams/02-sequence-diagrams.md).
 
 ## Step 5 — Apply design patterns
 
 Patterns are the *named structures* you'll already have informally introduced — now name them explicitly and check they're applied properly. Interviewers love named patterns because they signal you can communicate intent precisely.
 
-Pattern checklist (the highest-frequency ones in LLD interviews — covered in detail in the [patterns book](../../Software_Design_Patterns/)):
+Pattern checklist (the highest-frequency ones in LLD interviews — covered in detail in the [patterns book](../02_Design_Patterns/00_Index.md)):
 
 | Pattern | When it fits | Often seen in |
 |---|---|---|

@@ -147,7 +147,7 @@ CDNs are caches at hundreds of edge nodes worldwide. They:
 
 **Cache-Control headers** control CDN behaviour:
 
-```
+```http
 Cache-Control: public, max-age=86400      # cache for a day in CDN + browser
 Cache-Control: private, no-cache          # only the browser; revalidate every time
 Cache-Control: no-store                   # don't cache anywhere

@@ -128,7 +128,7 @@ For a single Django / Rails / Node / Go web app: a PaaS is the right tool.
 
 ### Render
 
-```
+```yaml
    render.yaml:
    services:
      - name: web

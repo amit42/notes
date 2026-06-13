@@ -38,7 +38,7 @@ Either way, by the time HTTP messages arrive, they're complete and in order.
 
 An HTTP/1.1 request is plain ASCII text:
 
-```
+```http
 GET /path/to/file/index.html HTTP/1.1
 Host: www.example.com
 Connection: close
@@ -90,7 +90,7 @@ The methods you'll see daily:
 
 ## Response format
 
-```
+```http
 HTTP/1.1 200 OK
 Connection: close
 Date: Tue, 18 Aug 2025 15:44:04 GMT
@@ -201,7 +201,7 @@ Free certs from Let's Encrypt (and ACME automation) made HTTPS the default every
 
 A response header that tells the browser: "always use HTTPS for my domain, even if the user types http://".
 
-```
+```http
 Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 ```
 
@@ -211,14 +211,14 @@ Once set, the browser refuses HTTP for that domain for `max-age` seconds. Defend
 
 HTTP is stateless. But web apps need state — "I'm logged in", "this is my shopping cart". The way HTTP carries state across requests is **cookies**.
 
-```
+```http
 HTTP/1.1 200 OK
 Set-Cookie: session_id=abc123; HttpOnly; Secure; SameSite=Strict
 ```
 
 On subsequent requests to the same domain, the browser sends:
 
-```
+```http
 GET /dashboard HTTP/1.1
 Cookie: session_id=abc123
 ```

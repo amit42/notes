@@ -92,7 +92,7 @@ func TestAdd(t *testing.T) {
 
 `t.Run(name, fn)` creates a **subtest**. Subtests get individual pass/fail status:
 
-```
+```bash
 $ go test -v
 === RUN   TestAdd
 === RUN   TestAdd/positive

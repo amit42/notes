@@ -330,4 +330,4 @@ public class MealItem {
 | Order workflow | `OrderStatus` enum + transition methods |
 | Patterns | Composite-like, State, Strategy (payment), Observer (kitchen) |
 
-Next: [Case Studies — Concurrent / Stateful Systems](../05_Case_Studies_Concurrent_Systems/01-atm.md).
+Next: [Case Studies — Concurrent / Stateful Systems](../06_Case_Studies_Concurrent_Systems/01-atm.md).

@@ -43,7 +43,7 @@ Rule of thumb:
 
 ## Compound (multi-column) indexes
 
-```
+```sql
 CREATE INDEX idx_user_post_date ON posts (user_id, created_at DESC);
 ```
 
@@ -57,7 +57,7 @@ For "give me user 42's last 20 posts sorted by date" this compound index makes i
 
 If your query only reads columns that are *in* the index, the DB can answer from the index alone and never touch the table. This is a **covering index**.
 
-```
+```sql
 SELECT user_id, name FROM users WHERE user_id = 42;
 -- if there's an index on (user_id, name), this is index-only.
 ```
@@ -154,7 +154,7 @@ If you don't need fast reads on a column, don't index it. Audit your indexes; dr
 
 Index only a subset of rows:
 
-```
+```sql
 CREATE INDEX idx_active_users ON users (email) WHERE deleted_at IS NULL;
 ```
 
@@ -162,7 +162,7 @@ Smaller index, faster lookup for the common "active" query. Works in Postgres, S
 
 Index a computed expression:
 
-```
+```sql
 CREATE INDEX idx_lower_email ON users (LOWER(email));
 ```
 

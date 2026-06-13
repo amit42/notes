@@ -142,7 +142,7 @@ Notes:
 
 - **Adjacency set, not list.** Friendship has no duplicates and no order.
 - **Both sides updated atomically.** If you store only one side and infer the other, eventual-consistency bugs follow.
-- **At scale, this isn't in memory.** Real Facebook uses TAO — a graph store on top of MySQL + caches. For LLD interview purposes, in-memory adjacency is the right level. For scale design, see the [Backend tome](../../Backend/) on graph storage.
+- **At scale, this isn't in memory.** Real Facebook uses TAO — a graph store on top of MySQL + caches. For LLD interview purposes, in-memory adjacency is the right level. For scale design, see the [Backend tome](../../Backend/00_Index.md) on graph storage.
 
 ## Newsfeed generation
 
@@ -169,7 +169,7 @@ Push for normal users; pull for celebrities. The cutoff is a follower-count thre
 - **Pros:** Best of both worlds.
 - **Cons:** Two code paths to maintain; consistency window at the boundary.
 
-Cross-link: this trade-off appears verbatim in the [System Design tome](../../Backend/03_Architecture_Scalability/) under newsfeed fanout. There it's framed as a system-design decision; here it's framed as a Strategy choice.
+Cross-link: this trade-off appears verbatim in the [System Design tome](../../Backend/03_Architecture_Scalability/01-monolith-vs-microservices.md) under newsfeed fanout. There it's framed as a system-design decision; here it's framed as a Strategy choice.
 
 ```java
 public interface FeedGenerator {
@@ -368,6 +368,6 @@ The interaction shows where the Strategy choice lives: the `(push mode)` step is
 
 If the [Stack Overflow](./02-stack-overflow.md) case study taught content modelling, Facebook teaches **graph plus content plus a hard scaling decision**. The feed-fanout discussion is what distinguishes a routine answer from a memorable one.
 
-For system-level depth on social-graph storage and feed scaling, cross-read the [Backend tome](../../Backend/) — they're the same problem at different zoom levels.
+For system-level depth on social-graph storage and feed scaling, cross-read the [Backend tome](../../Backend/00_Index.md) — they're the same problem at different zoom levels.
 
-Next: [Games](../06_Case_Studies_Games/) for Chess and Blackjack, or revisit [Cricinfo](./03-cricinfo.md) for another large-domain content problem.
+Next: [Games](../07_Case_Studies_Games/01-chess.md) for Chess and Blackjack, or revisit [Cricinfo](./03-cricinfo.md) for another large-domain content problem.

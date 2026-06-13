@@ -80,7 +80,7 @@ Combine to either Allow or Deny; explicit Deny wins.
 
 **Block public access at the account level:**
 
-```
+```bash
    aws s3control put-public-access-block \
      --account-id 1234567890 \
      --public-access-block-configuration "BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true"

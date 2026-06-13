@@ -200,4 +200,4 @@ Use case diagrams vary in detail. Some shops draw full UML with include/extend a
 
 The use case diagram is the *brief* of the system. Quick to draw, easy to evolve, and an essential completeness check for class + sequence diagrams.
 
-Next: [Case Studies — Domain Modeling](../04_Case_Studies_Domain_Modeling/01-library-management.md).
+Next: [Case Studies — Domain Modeling](../05_Case_Studies_Domain_Modeling/01-library-management.md).

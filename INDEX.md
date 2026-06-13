@@ -1,6 +1,6 @@
 # Master Index
 
-Personal notes across 10 CS topics. Each tome has its own `00_Index.md` with chapter-level navigation.
+Personal notes across 9 CS topics. Each tome has its own `00_Index.md` with chapter-level navigation.
 
 ## The tomes
 
@@ -10,12 +10,11 @@ Personal notes across 10 CS topics. Each tome has its own `00_Index.md` with cha
 | [**Cpp**](./Cpp/00_Index.md) | 53 | 75,434 | Modern C++ — fundamentals → C++20, concurrency, embedded, competitive programming, DSA-from-scratch |
 | [**System_Design**](./System_Design/00_Index.md) | 44 | 65,741 | SDI framework + distributed systems theory + case studies + patterns/anti-patterns |
 | [**Backend**](./Backend/00_Index.md) | 44 | 61,111 | Web fundamentals → networking → architecture → microservices → web security + micro frontends + mobile |
-| [**Low_Level_Design**](./Low_Level_Design/00_Index.md) | 30 | 47,757 | OOD process, SOLID, UML, case studies (Parking, ATM, Hotel, Elevator, Amazon, Facebook, …) |
+| [**Low_Level_Design**](./Low_Level_Design/00_Index.md) | 36 | 57,847 | OOD process, SOLID, the 23 GoF design patterns, UML, case studies (Parking, ATM, Hotel, Elevator, Amazon, Facebook, …) |
 | [**Databases**](./Databases/00_Index.md) | 39 | 41,550 | SQL, NoSQL, transactions, replication, sharding + MEAN-stack tutorial |
 | [**Golang**](./Golang/00_Index.md) | 26 | 29,301 | Go language — foundations through advanced concurrency + web/networking ecosystem |
 | [**Java**](./Java/00_Index.md) | 16 | 24,039 | Java concurrency (threads, locks, JMM) + named interview problems + Kubernetes operations |
 | [**Behavioral_Interview**](./Behavioral_Interview/00_Index.md) | 33 | 16,656 | Behavioral / cultural interview prep — STAR, story bank, body language |
-| [**Software_Design_Patterns**](./Software_Design_Patterns/00_Index.md) | 6 | 10,090 | OO principles + the 23 GoF patterns (creational, structural, behavioral) |
 
 ---
 
@@ -32,8 +31,7 @@ Personal notes across 10 CS topics. Each tome has its own `00_Index.md` with cha
    - [Databases](./Databases/00_Index.md) chapters 4-5
 3. **Week 3 — Language depth + LLD**:
    - Pick a language tome ([C++](./Cpp/00_Index.md), [Java](./Java/00_Index.md), [Golang](./Golang/00_Index.md))
-   - [Software_Design_Patterns](./Software_Design_Patterns/00_Index.md)
-   - [Low_Level_Design](./Low_Level_Design/00_Index.md)
+   - [Low_Level_Design](./Low_Level_Design/00_Index.md) (principles → design patterns → OOD process → case studies)
 4. **Week 4 — Practice + behavioral**:
    - [System_Design](./System_Design/00_Index.md) case studies
    - [Behavioral_Interview](./Behavioral_Interview/00_Index.md)
@@ -76,7 +74,7 @@ Personal notes across 10 CS topics. Each tome has its own `00_Index.md` with cha
 
 1. [Low_Level_Design](./Low_Level_Design/00_Index.md) — Principles + OOD Process
 2. [Low_Level_Design](./Low_Level_Design/00_Index.md) — 3-4 case studies
-3. [Software_Design_Patterns](./Software_Design_Patterns/00_Index.md) — Creational + Behavioral chapters
+3. [LLD — Design Patterns](./Low_Level_Design/02_Design_Patterns/00_Index.md) — Creational + Behavioral patterns
 4. [Cpp](./Cpp/00_Index.md) chapter 3 (OOP) or [Java](./Java/00_Index.md)
 
 ### Behavioral round
@@ -94,13 +92,13 @@ Personal notes across 10 CS topics. Each tome has its own `00_Index.md` with cha
 | CAP theorem | [Backend 3.9](./Backend/03_Architecture_Scalability/09-cap-and-consistency.md) | System_Design, Databases |
 | Load balancing | [Backend 3.4](./Backend/03_Architecture_Scalability/04-load-balancing.md) | System_Design, DevOps |
 | Caching | [Backend 3.5](./Backend/03_Architecture_Scalability/05-caching.md) | System_Design, Databases |
-| Kubernetes | [Java chapter 4](./Java/04_Kubernetes_Operations/) | Backend 4.8, DevOps |
-| Microservices | [Backend chapter 4](./Backend/04_Microservices/) | DevOps, System_Design |
-| GoF design patterns | [Software_Design_Patterns](./Software_Design_Patterns/00_Index.md) | LLD |
-| SOLID | [Software_Design_Patterns 01](./Software_Design_Patterns/01-introduction-and-principles.md) | LLD principles |
+| Kubernetes | [Java chapter 4](./Java/04_Kubernetes_Operations/01-pod-autoscaling.md) | Backend 4.8, DevOps |
+| Microservices | [Backend chapter 4](./Backend/04_Microservices/01-microservices-overview.md) | DevOps, System_Design |
+| GoF design patterns | [LLD ch.2 — Design Patterns](./Low_Level_Design/02_Design_Patterns/00_Index.md) | |
+| SOLID | [LLD — Design Patterns 01](./Low_Level_Design/02_Design_Patterns/01-introduction-and-principles.md) | LLD ch.1 Principles |
 | RAII | [Cpp 3.2](./Cpp/03_OOP/02-raii.md) | Cpp throughout |
 | Move semantics | [Cpp 6.2](./Cpp/06_Modern_Cpp/02-move-semantics.md) | Cpp throughout |
-| Concurrency primitives | [Cpp 7](./Cpp/07_Concurrency/), [Java 1-3](./Java/), [Golang 6](./Golang/06_Concurrency/) | |
+| Concurrency primitives | [Cpp 7](./Cpp/07_Concurrency/01-threads.md), [Java 1-3](./Java/00_Index.md), [Golang 6](./Golang/06_Concurrency/01-concurrency-fundamentals.md) | |
 | Docker | [DevOps chapter 2](./DevOps/00_Index.md) | Backend 4.8 |
 | HTTPS / TLS | [Backend 5.2](./Backend/05_Web_Security/02-http-https-encryption.md) | DevOps |
 | OAuth / JWT | [Backend 5.4](./Backend/05_Web_Security/04-cookies-and-session-security.md) | |

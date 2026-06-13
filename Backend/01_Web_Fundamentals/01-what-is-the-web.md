@@ -104,7 +104,7 @@ Chapter 2 covers TCP in much more depth. For now: **HTTP rides on top of TCP**. 
 
 The Hypertext Transfer Protocol (HTTP) is the application-layer language that browsers and servers speak. An HTTP message has a structure — a method, URL, headers, optional body — that both sides understand.
 
-```
+```http
 GET /index.html HTTP/1.1
 Host: example.com
 User-Agent: Mozilla/5.0

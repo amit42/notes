@@ -21,7 +21,7 @@ In real OOD work you're aiming for **functional cohesion**: each class owns one 
 
 ### A cohesion-violation example
 
-```
+```java
 // Low cohesion — what is this class about?
 class CustomerHelper {
     static String formatName(Customer c);
@@ -34,7 +34,7 @@ class CustomerHelper {
 
 This is "coincidental cohesion" — anything that mentions `Customer` ended up here. The fix is to redistribute:
 
-```
+```java
 class Customer        { String displayName(); double loyaltyScore(); }
 class CustomerMailer  { void sendWelcome(Customer c); }
 class EmailValidator  { boolean validate(String email); }
@@ -45,7 +45,7 @@ Now each class has one job. When the loyalty algorithm changes, you edit one pla
 
 ### Cohesion in case studies
 
-In the [Library Management System](../04_Case_Studies_Domain_Modeling/01-library-management.md), notice the deliberate split between `Book`, `BookItem`, `BookLending`, and `BookReservation`. They all touch the same domain, but each owns a single concept:
+In the [Library Management System](../05_Case_Studies_Domain_Modeling/01-library-management.md), notice the deliberate split between `Book`, `BookItem`, `BookLending`, and `BookReservation`. They all touch the same domain, but each owns a single concept:
 
 - `Book` — abstract title (ISBN, author, subject).
 - `BookItem` — a specific physical copy (barcode, rack location).
@@ -73,7 +73,7 @@ Three classic moves:
 
 **1. Dependency injection.** Don't `new` collaborators inside a class; receive them as constructor arguments.
 
-```
+```java
 // Tight coupling — Service hardcodes Notifier
 class OrderService {
     EmailNotifier notifier = new EmailNotifier();
@@ -86,7 +86,7 @@ class OrderService {
 }
 ```
 
-**2. Events / observer.** Instead of A calling B directly, A emits an event; B subscribes. This is the [Observer pattern](../../Software_Design_Patterns/04-behavioral-patterns.md). Used in our [Stack Overflow design](../05_Case_Studies_Concurrent_Systems/02-stack-overflow.md) for badge awards — `Question` doesn't know about `Badge`; both observe `Reputation`.
+**2. Events / observer.** Instead of A calling B directly, A emits an event; B subscribes. This is the [Observer pattern](../02_Design_Patterns/04-behavioral-patterns.md). Used in our [Stack Overflow design](../06_Case_Studies_Concurrent_Systems/02-stack-overflow.md) for badge awards — `Question` doesn't know about `Badge`; both observe `Reputation`.
 
 **3. Smaller interfaces.** A consumer that needs only `Repository.findById(...)` shouldn't depend on a `Repository` interface with twenty other methods. Apply ISP.
 
@@ -122,7 +122,7 @@ This is the single biggest design rule that distinguishes "modern OOP" from the 
 
 Composition is "has-a" instead of "is-a". Hold a reference to another object; delegate.
 
-```
+```java
 // Inheritance — Logger is-an Output
 class Logger extends ConsoleOutput {
     void log(String msg) { write("[INFO] " + msg); }
@@ -140,7 +140,7 @@ The composed version lets you swap `Output` at construction (console, file, netw
 
 ### A worked composition example — Chess `Piece`
 
-In the [Chess case study](../06_Case_Studies_Games/01-chess.md), `Piece` is an abstract class with subclasses `King`, `Queen`, `Knight`, etc. — that's inheritance, and it's appropriate because:
+In the [Chess case study](../07_Case_Studies_Games/01-chess.md), `Piece` is an abstract class with subclasses `King`, `Queen`, `Knight`, etc. — that's inheritance, and it's appropriate because:
 
 - All pieces share genuine common behaviour (`isWhite()`, `isKilled()`, `canMove(...)`).
 - The set of piece types is closed (six types — chess rules don't change).
@@ -148,7 +148,7 @@ In the [Chess case study](../06_Case_Studies_Games/01-chess.md), `Piece` is an a
 
 Compare with `Account` in many systems, which "should be subclassed" into `Member`, `Admin`, `Guest`. In modern code we frequently prefer composition:
 
-```
+```java
 class Account {
     private final Role role;        // composed
     private final Set<Permission> perms;
@@ -173,7 +173,7 @@ These are UML terms — and they correspond to slightly different intents in you
 - **Aggregation** (has-a, shared). One class holds another, but the held object may also belong to others. A `Team` has `Players`; players exist before/after the team. Drawn as a hollow diamond.
 - **Composition** (owns, exclusive). One class strictly owns another; the part dies when the whole dies. A `House` has `Rooms` that don't exist without the house. Drawn as a filled diamond.
 
-You'll use all three in case studies. In [Library Management](../04_Case_Studies_Domain_Modeling/01-library-management.md), `Library` *composes* `Racks` (racks belong to the library); `Library` *aggregates* `Members` (members exist independently); `BookLending` is *associated* with `Member` (member uses the loan record).
+You'll use all three in case studies. In [Library Management](../05_Case_Studies_Domain_Modeling/01-library-management.md), `Library` *composes* `Racks` (racks belong to the library); `Library` *aggregates* `Members` (members exist independently); `BookLending` is *associated* with `Member` (member uses the loan record).
 
 ## Common pitfalls
 
@@ -192,4 +192,4 @@ You'll use all three in case studies. In [Library Management](../04_Case_Studies
 
 Together, these three rule the *shape* of a design. SOLID gives you the local rules; cohesion/coupling/composition give you the global rules. Most OOD interview feedback boils down to *"could you make the cohesion higher and the coupling lower?"*
 
-Next: [The OOD Design Loop](../02_OOD_Process/01-the-design-loop.md) — how to apply these principles step by step.
+Next: [The OOD Design Loop](../03_OOD_Process/01-the-design-loop.md) — how to apply these principles step by step.

@@ -148,7 +148,7 @@ The diagram visually surfaces two preconditions for renewal (no fines; not reser
 
 A **state diagram** (sometimes "state machine diagram") captures the lifecycle of a single object: its possible states and the transitions between them.
 
-State diagrams are essential whenever an object's behaviour depends on its state — bookings, orders, games, accounts — which is exactly where the [State pattern](../../Software_Design_Patterns/04-behavioral-patterns.md) earns its keep.
+State diagrams are essential whenever an object's behaviour depends on its state — bookings, orders, games, accounts — which is exactly where the [State pattern](../02_Design_Patterns/04-behavioral-patterns.md) earns its keep.
 
 ### Building blocks
 

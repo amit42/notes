@@ -177,7 +177,7 @@ Four order types, four different behaviours at submission and execution:
 
 Each is naturally a subclass:
 
-```
+```java
 abstract class Order {
     String symbol;
     int quantity;
@@ -369,4 +369,4 @@ public class Watchlist {
 | Partial fills | `OrderPart` collection per Order |
 | Patterns | Singleton (cautious), Observer, Inheritance, State (light), Command (light) |
 
-Next: [LLD Interview Approach](../07_LLD_Interview_Approach/01-the-interview-loop.md).
+Next: [LLD Interview Approach](../08_LLD_Interview_Approach/01-the-interview-loop.md).

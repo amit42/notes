@@ -20,7 +20,7 @@
 
 ## A and AAAA records
 
-```
+```dns
    example.com.    A     93.184.216.34
    example.com.    AAAA  2606:2800:220:1::93:184:216:34
    api.example.com. A    1.2.3.4
@@ -30,7 +30,7 @@ The basic "name → IP" mapping. AAAA is the IPv6 version. Many sites have both 
 
 Multiple A records:
 
-```
+```dns
    example.com.  A  1.2.3.4
    example.com.  A  5.6.7.8
 ```
@@ -41,7 +41,7 @@ For real load balancing: use a real LB (ALB, NLB, Cloudflare); for failover, use
 
 ## CNAME — aliasing
 
-```
+```dns
    www.example.com.  CNAME  example.com.
 ```
 
@@ -63,7 +63,7 @@ These are why Route 53 + ALB or Cloudflare + ALB are common stacks.
 
 Define where mail for this domain goes.
 
-```
+```dns
    example.com.  MX  10  mx1.example-mail.com.
    example.com.  MX  20  mx2.example-mail.com.
 ```
@@ -72,7 +72,7 @@ Priority (the number): lower is preferred. If `mx1` is unreachable, sending serv
 
 If you use Google Workspace:
 
-```
+```dns
    example.com.  MX  1   ASPMX.L.GOOGLE.COM.
    example.com.  MX  5   ALT1.ASPMX.L.GOOGLE.COM.
    example.com.  MX  5   ALT2.ASPMX.L.GOOGLE.COM.
@@ -86,7 +86,7 @@ If you use Google Workspace:
 
 If you don't send/receive mail at this domain:
 
-```
+```dns
    example.com.  MX  0  .
 ```
 
@@ -103,7 +103,7 @@ Free-form text. Used for:
 
 ### SPF
 
-```
+```dns
    example.com.  TXT  "v=spf1 include:_spf.google.com include:mailprovider.com ~all"
 ```
 
@@ -111,7 +111,7 @@ Translation: legitimate mail comes from Google's SPF and mailprovider.com's SPF;
 
 ### DKIM
 
-```
+```dns
    selector1._domainkey.example.com.  TXT  "v=DKIM1; k=rsa; p=MIGfMA0GCS..."
 ```
 
@@ -119,7 +119,7 @@ The mail provider gives you the value. The selector (e.g., `selector1`) is provi
 
 ### DMARC
 
-```
+```dns
    _dmarc.example.com.  TXT  "v=DMARC1; p=reject; rua=mailto:dmarc-reports@example.com; pct=100"
 ```
 
@@ -131,14 +131,14 @@ The mail provider gives you the value. The selector (e.g., `selector1`) is provi
 
 Delegation:
 
-```
+```dns
    example.com.   NS  ns1.cloudflare.com.
    example.com.   NS  ns2.cloudflare.com.
 ```
 
 For subdomain delegation:
 
-```
+```dns
    internal.example.com.  NS  ns1.internal-dns.com.
    internal.example.com.  NS  ns2.internal-dns.com.
 ```
@@ -161,7 +161,7 @@ You won't edit it directly.
 
 Restrict which Certificate Authorities can issue TLS certs for your domain:
 
-```
+```dns
    example.com.  CAA  0 issue "letsencrypt.org"
    example.com.  CAA  0 issue "amazon.com"
    example.com.  CAA  0 iodef "mailto:security@example.com"
@@ -173,7 +173,7 @@ Defense against unauthorized cert issuance. Set on production domains.
 
 ## Alias / ANAME — the "CNAME at apex" trick
 
-```
+```dns
    example.com.  ALIAS  abc.us-east-1.elb.amazonaws.com.
 ```
 
@@ -189,7 +189,7 @@ Without one of these, you can't point your apex at an ALB / CloudFront without a
 
 The canonical format (`dig` output, BIND zone files):
 
-```
+```dns
    name        TTL  class  type  data
 
    example.com. 300  IN     A     93.184.216.34
@@ -215,7 +215,7 @@ Don't leave TTLs at 5 seconds forever — increases load on your DNS servers.
 
 ## A complete zone, sketched
 
-```
+```dns
    example.com.        300  IN  SOA   ns1.cloudflare.com. dns.cloudflare.com. (...)
    example.com.        300  IN  NS    ns1.cloudflare.com.
    example.com.        300  IN  NS    ns2.cloudflare.com.
@@ -251,7 +251,7 @@ That's most of what you need.
 
 ## Tools to debug DNS
 
-```
+```bash
    dig example.com                 # default lookup
    dig example.com A               # A records
    dig example.com MX              # MX records

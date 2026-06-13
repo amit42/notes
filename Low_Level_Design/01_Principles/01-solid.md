@@ -20,7 +20,7 @@ The "reason to change" framing is more useful than "does only one thing". A `Use
 
 Apply SRP by asking: *which stakeholder owns this concern?* If two methods serve different stakeholders, they probably belong in different classes.
 
-```
+```java
 // Violates SRP — two responsibilities welded together
 class Invoice {
     void calculateTotal();   // billing concern
@@ -34,7 +34,7 @@ class InvoicePdfWriter  { void write(Invoice i, OutputStream out); }
 class InvoiceMailer     { void send(Invoice i, String to); }
 ```
 
-In our [Library Management case study](../04_Case_Studies_Domain_Modeling/01-library-management.md) we split `BookLending` (manages checkouts) from `BookReservation` (manages waitlist holds) from `Fine` (computes overdue penalties) for exactly this reason — each one changes for its own reason.
+In our [Library Management case study](../05_Case_Studies_Domain_Modeling/01-library-management.md) we split `BookLending` (manages checkouts) from `BookReservation` (manages waitlist holds) from `Fine` (computes overdue penalties) for exactly this reason — each one changes for its own reason.
 
 ## O — Open/Closed Principle (OCP)
 
@@ -56,7 +56,7 @@ double feeFor(Vehicle v) {
 
 The OCP-respecting version moves the variation into the type:
 
-```
+```java
 abstract class Vehicle { abstract double fee(); }
 class Car        extends Vehicle { double fee() { return 4.0; } }
 class Truck      extends Vehicle { double fee() { return 6.0; } }
@@ -64,7 +64,7 @@ class Motorbike  extends Vehicle { double fee() { return 2.0; } }
 // Adding Electric: write a new class. Don't touch Car/Truck/Motorbike.
 ```
 
-In the [parking lot](../04_Case_Studies_Domain_Modeling/02-parking-lot.md) we exploit OCP for both `Vehicle` and `ParkingSpot` hierarchies — and the moment the requirement says "now support electric charging", we add `ElectricSpot` without touching anything else.
+In the [parking lot](../05_Case_Studies_Domain_Modeling/02-parking-lot.md) we exploit OCP for both `Vehicle` and `ParkingSpot` hierarchies — and the moment the requirement says "now support electric charging", we add `ElectricSpot` without touching anything else.
 
 A nuance: OCP is *not* dogma. If you have one place that switches on type and you're sure no more variants will appear, a switch is fine. OCP earns its keep where variation is genuinely open-ended.
 
@@ -86,7 +86,7 @@ The signs your hierarchy violates LSP:
 
 When LSP would be violated, the fix is usually to **drop the inheritance**:
 
-```
+```java
 // Before — violates LSP
 class Bird { void fly(); }
 class Penguin extends Bird { void fly() { throw ...; } }
@@ -98,7 +98,7 @@ class Sparrow  implements FlyingBird { ... }
 class Penguin  implements Bird { ... }
 ```
 
-In the [Chess case study](../06_Case_Studies_Games/01-chess.md) every `Piece` subclass — `King`, `Queen`, `Knight` — honours the contract `canMove(board, start, end)`. None secretly throws or refuses to answer. Compare to a sloppier design where `Piece.canMove` was promised but `Pawn` quietly disabled it — that fails LSP and breaks the game engine that polymorphically dispatches over `Piece`.
+In the [Chess case study](../07_Case_Studies_Games/01-chess.md) every `Piece` subclass — `King`, `Queen`, `Knight` — honours the contract `canMove(board, start, end)`. None secretly throws or refuses to answer. Compare to a sloppier design where `Piece.canMove` was promised but `Pawn` quietly disabled it — that fails LSP and breaks the game engine that polymorphically dispatches over `Piece`.
 
 ## I — Interface Segregation Principle (ISP)
 
@@ -106,7 +106,7 @@ In the [Chess case study](../06_Case_Studies_Games/01-chess.md) every `Piece` su
 
 ISP says: prefer **many small, focused interfaces** over one fat one. A class that implements `MegaInterface` with thirty methods is forced to provide thirty methods, most of which it will throw or no-op.
 
-```
+```java
 // Violates ISP
 interface MultiFunctionPrinter {
     void print(Doc d);
@@ -137,7 +137,7 @@ ISP is closely related to SRP — both push toward smaller, more focused units. 
 
 In plain English: don't have your `OrderService` directly `new` up a `MySqlOrderRepository`. Have `OrderService` depend on an `OrderRepository` *interface*, and inject the concrete implementation.
 
-```
+```java
 // Violates DIP — high-level service hardcodes low-level detail
 class OrderService {
     MySqlOrderRepository repo = new MySqlOrderRepository(); // concrete
@@ -160,7 +160,7 @@ DIP enables:
 
 DIP is the principle that makes dependency-injection containers (Spring, Dagger, Guice) make sense. They wire abstractions to concrete implementations at startup so the business code stays clean.
 
-In the [Stock Brokerage case study](../06_Case_Studies_Games/03-online-stock-brokerage.md) the `StockExchange` interaction is wrapped in a `StockExchange` class so the business logic never reaches into the broker's REST API directly. Mocking `StockExchange` in tests is then trivial.
+In the [Stock Brokerage case study](../07_Case_Studies_Games/03-online-stock-brokerage.md) the `StockExchange` interaction is wrapped in a `StockExchange` class so the business logic never reaches into the broker's REST API directly. Mocking `StockExchange` in tests is then trivial.
 
 ## How the five interact
 
@@ -192,6 +192,6 @@ You can think of them as concentric: SRP and ISP shape modules; OCP and LSP shap
 | I — Interface Segregation | Small, role-focused interfaces | Implementer throws on most methods → ISP smell |
 | D — Dependency Inversion | Depend on abstractions, not concretes | High-level module imports a database driver → DIP smell |
 
-Cross-reference: principles 1, 2, 4 of the [Software Design Patterns intro](../../Software_Design_Patterns/01-introduction-and-principles.md) — separate what varies, program to an interface, encapsulate behaviour — are restatements of OCP and DIP. The patterns book covers how to *implement* these principles via specific named structures.
+Cross-reference: principles 1, 2, 4 of the [Software Design Patterns intro](../02_Design_Patterns/01-introduction-and-principles.md) — separate what varies, program to an interface, encapsulate behaviour — are restatements of OCP and DIP. The patterns book covers how to *implement* these principles via specific named structures.
 
 Next: [DRY, KISS, YAGNI](./02-dry-kiss-yagni.md) — three principles that constrain the *amount* of design rather than its shape.

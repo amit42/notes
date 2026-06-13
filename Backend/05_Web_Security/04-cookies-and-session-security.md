@@ -30,7 +30,7 @@ Every cookie attribute does something specific. Set them deliberately.
 
 ### HttpOnly
 
-```
+```http
 Set-Cookie: session=abc; HttpOnly
 ```
 
@@ -42,7 +42,7 @@ Why it matters: defends against **XSS** stealing the cookie. An XSS bug in your 
 
 ### Secure
 
-```
+```http
 Set-Cookie: session=abc; Secure
 ```
 
@@ -54,7 +54,7 @@ Why it matters: prevents the cookie from being intercepted on plaintext links. C
 
 ### SameSite
 
-```
+```http
 Set-Cookie: session=abc; SameSite=Strict
 ```
 
@@ -72,7 +72,7 @@ Use `Strict` for the most sensitive cookies (admin sessions, banking). Use `Lax`
 
 ### Domain
 
-```
+```http
 Set-Cookie: session=abc; Domain=example.com
 ```
 
@@ -86,7 +86,7 @@ If you **don't** set `Domain=`, the cookie is only sent to the exact host. This 
 
 ### Path
 
-```
+```http
 Set-Cookie: session=abc; Path=/admin
 ```
 
@@ -94,7 +94,7 @@ Limits the cookie to specific URL paths. Mostly cosmetic; security-wise, anyone 
 
 ### Expires / Max-Age
 
-```
+```http
 Set-Cookie: session=abc; Max-Age=3600
 ```
 
@@ -121,7 +121,7 @@ Storing plaintext data in cookies is dangerous, even with `HttpOnly`. Anyone (cu
 
 Example anti-pattern:
 
-```
+```http
 Set-Cookie: profile=dXNlcm5hbWU9TGVCcm9uLHJvbGU9dXNlcg==
                     (base64-encoded "username=LeBron, role=user")
 ```
@@ -219,7 +219,7 @@ The attack:
 ### CSRF defenses
 
 **Modern (best): SameSite cookies**.
-```
+```http
 Set-Cookie: session=abc; SameSite=Strict
 ```
 

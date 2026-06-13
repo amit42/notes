@@ -70,7 +70,7 @@ The most important DNS records are the **NS records** for your domain. They tell
 
 When you register, the registrar lets you set NS records:
 
-```
+```dns
    example.com:
      NS  ns1.cloudflare.com
      NS  ns2.cloudflare.com
@@ -145,7 +145,7 @@ Tools to check propagation:
 
 Even if your site is `https://example.com`, your email is sent through MX records. Three records every domain should have:
 
-```
+```dns
    example.com.  MX   10  mx1.mailprovider.com.
    example.com.  TXT  "v=spf1 include:mailprovider.com ~all"     # SPF
    default._domainkey.example.com. TXT "v=DKIM1; p=..."           # DKIM
@@ -161,7 +161,7 @@ Without SPF/DKIM/DMARC, your domain becomes easy to spoof (phishing). Set all th
 
 If you don't send mail from this domain, set a null MX:
 
-```
+```dns
    example.com.  MX  0  .
 ```
 

@@ -1,6 +1,6 @@
 # 5.2 — Stack Overflow
 
-> Stack Overflow exercises **content modelling, role hierarchies, voting, reputation, badges, and notifications** — a richer social-system domain than the operational systems in chapter 4. The case study shines a light on the **Observer pattern** (badge awards), the role hierarchy (Guest → Member → Moderator → Admin), and how to model many-to-many relationships between content and metadata (tags, votes, flags).
+> Stack Overflow exercises **content modelling, role hierarchies, voting, reputation, badges, and notifications** — a richer social-system domain than the operational systems in chapter 5. The case study shines a light on the **Observer pattern** (badge awards), the role hierarchy (Guest → Member → Moderator → Admin), and how to model many-to-many relationships between content and metadata (tags, votes, flags).
 
 ## Problem statement
 

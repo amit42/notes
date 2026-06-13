@@ -84,7 +84,7 @@ Don't cache:
 
 The server controls caching via headers:
 
-```
+```http
    Cache-Control: public, max-age=31536000, immutable
 ```
 
@@ -96,7 +96,7 @@ The server controls caching via headers:
 - `no-store` — don't cache at all.
 - `s-maxage=N` — same as max-age but only for shared caches (CDN).
 
-```
+```http
    ETag: "abc123"
    Last-Modified: ...
 ```

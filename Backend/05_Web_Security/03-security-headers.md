@@ -21,7 +21,7 @@ A summary table; each section below explains in depth.
 
 Forces the browser to use HTTPS for your domain.
 
-```
+```http
 Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 ```
 
@@ -45,7 +45,7 @@ CSP tells the browser **what resources it's allowed to load**: scripts, styles, 
 
 A starter policy:
 
-```
+```http
 Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.example.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none';
 ```
 
@@ -66,7 +66,7 @@ What each directive means:
 CSP often breaks legitimate functionality at first — inline scripts, third-party widgets, eval, etc. The typical path:
 
 1. **Start with `report-only` mode**: browser reports violations but doesn't block.
-   ```
+   ```http
    Content-Security-Policy-Report-Only: default-src 'self'; report-uri /csp-reports
    ```
 2. **Watch the reports**; fix violations or add the source to allow-list.
@@ -88,13 +88,13 @@ Both are more setup but much safer than `unsafe-inline`.
 Defends against **clickjacking** — an attacker embeds your site in a hidden iframe and tricks users into clicking buttons in it.
 
 Old header:
-```
+```http
 X-Frame-Options: DENY        # never embed in a frame
 X-Frame-Options: SAMEORIGIN  # only embed in same-origin frames
 ```
 
 Modern equivalent (via CSP):
-```
+```http
 Content-Security-Policy: frame-ancestors 'none';
 ```
 
@@ -102,7 +102,7 @@ Content-Security-Policy: frame-ancestors 'none';
 
 ## X-Content-Type-Options: nosniff
 
-```
+```http
 X-Content-Type-Options: nosniff
 ```
 
@@ -118,7 +118,7 @@ When you legitimately need cross-origin access (your frontend at `app.example.co
 
 The basics — your API responds:
 
-```
+```http
 Access-Control-Allow-Origin: https://app.example.com
 Access-Control-Allow-Methods: GET, POST, PUT, DELETE
 Access-Control-Allow-Headers: Content-Type, Authorization
@@ -152,7 +152,7 @@ This bypasses CORS (your server has no same-origin restriction). Use sparingly �
 
 Controls what info is sent in the `Referer` header on outgoing links and requests.
 
-```
+```http
 Referrer-Policy: strict-origin-when-cross-origin
 ```
 
@@ -172,7 +172,7 @@ Why it matters: URLs often contain sensitive info (query params, session tokens)
 
 Controls which browser features your site (and embedded iframes) can use:
 
-```
+```http
 Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(self)
 ```
 
@@ -196,7 +196,7 @@ Was a header to ensure the cert is in a Certificate Transparency log. As of 2021
 
 Modern security violations can be reported via the **Reporting API**:
 
-```
+```http
 Content-Security-Policy: default-src 'self'; report-to csp-endpoint;
 Report-To: { "group": "csp-endpoint", "max_age": 10886400, "endpoints": [{ "url": "https://example.com/reports" }] }
 ```
@@ -207,7 +207,7 @@ You receive structured violation reports. Useful for spotting attacks in progres
 
 For a typical web app, set:
 
-```
+```http
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-abc123' https://cdn.example.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; frame-ancestors 'none'
 X-Content-Type-Options: nosniff

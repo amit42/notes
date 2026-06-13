@@ -2,7 +2,7 @@
 
 > Named design patterns are the *vocabulary* of OOD. Saying "this is a Strategy" tells a reviewer the structure, the trade-offs, and the conventional naming in one word. This chapter is a practical guide to which patterns recur most often in LLD interviews, how to spot the right one, and — crucially — when *not* to use them.
 
-This chapter assumes you've at least skimmed the [Software Design Patterns book](../../Software_Design_Patterns/) in this collection. We don't re-derive each pattern; we focus on **selection**.
+This chapter assumes you've at least skimmed the [Software Design Patterns book](../02_Design_Patterns/00_Index.md) in this collection. We don't re-derive each pattern; we focus on **selection**.
 
 ## The top eight in LLD interviews
 
@@ -12,7 +12,7 @@ Across the case studies in this tome, eight patterns dominate. Memorise these.
 
 **When:** multiple interchangeable algorithms, chosen at runtime.
 
-```
+```java
 interface PricingStrategy { double price(int hours); }
 class TieredHourly implements PricingStrategy { ... }
 class FlatRate     implements PricingStrategy { ... }
@@ -35,7 +35,7 @@ LLD usages:
 
 **When:** the type of object to create depends on input or context, and you want to hide the choice from callers.
 
-```
+```java
 class VehicleFactory {
     static Vehicle from(String licensePlate) {
         // Look up DB, decide whether Car / Truck / Motorcycle
@@ -54,7 +54,7 @@ LLD usages:
 
 **When:** exactly one canonical instance must exist (a global resource, a registry, a connection pool).
 
-```
+```java
 class StockExchange {
     private static StockExchange instance;
     private StockExchange() { }
@@ -76,7 +76,7 @@ LLD usages:
 
 **When:** many objects should react to a state change in one.
 
-```
+```java
 interface Listener { void onUpdate(Event e); }
 class Subject {
     private final List<Listener> listeners = new ArrayList<>();
@@ -86,9 +86,9 @@ class Subject {
 ```
 
 LLD usages:
-- Watchlists in the [stock brokerage](../06_Case_Studies_Games/03-online-stock-brokerage.md) — many users watching one stock.
-- Reservation completion in the [library](../04_Case_Studies_Domain_Modeling/01-library-management.md) — notify the next member when a book returns.
-- Badge awards in [Stack Overflow](../05_Case_Studies_Concurrent_Systems/02-stack-overflow.md).
+- Watchlists in the [stock brokerage](../07_Case_Studies_Games/03-online-stock-brokerage.md) — many users watching one stock.
+- Reservation completion in the [library](../05_Case_Studies_Domain_Modeling/01-library-management.md) — notify the next member when a book returns.
+- Badge awards in [Stack Overflow](../06_Case_Studies_Concurrent_Systems/02-stack-overflow.md).
 
 **Don't use it when:** there's exactly one consumer. Direct call is simpler.
 
@@ -96,7 +96,7 @@ LLD usages:
 
 **When:** an object's behaviour changes substantially based on its internal state, and the transitions are non-trivial.
 
-```
+```java
 interface BookingState {
     void confirm(Booking b);
     void cancel(Booking b);
@@ -117,7 +117,7 @@ LLD usages:
 
 **When:** you want to encapsulate a request as an object — for queueing, logging, undo, or transactional dispatch.
 
-```
+```java
 interface Transaction { void execute(); }
 class Withdraw  implements Transaction { ... }
 class Deposit   implements Transaction { ... }
@@ -135,7 +135,7 @@ LLD usages:
 
 **When:** you have a tree of similar objects and want to treat individual nodes and groups uniformly.
 
-```
+```java
 interface MenuComponent { String name(); double price(); void display(); }
 class MenuItem    implements MenuComponent { ... }       // leaf
 class MenuSection implements MenuComponent {              // composite
@@ -265,4 +265,4 @@ In an LLD interview, you can mention these idiomatic shortcuts and explain that 
 
 Eight patterns cover most of LLD. Master them deeply; reach for the others only when the shape genuinely fits.
 
-Next: [03_UML_and_Diagrams](../03_UML_and_Diagrams/01-class-diagrams.md) — how to render the design in ASCII.
+Next: [03_UML_and_Diagrams](../04_UML_and_Diagrams/01-class-diagrams.md) — how to render the design in ASCII.

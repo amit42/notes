@@ -119,7 +119,7 @@ A few mechanisms enforce HTTPS:
 
 ### Strict-Transport-Security (HSTS) header
 
-```
+```http
 Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 ```
 

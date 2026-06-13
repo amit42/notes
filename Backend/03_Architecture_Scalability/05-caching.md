@@ -218,7 +218,7 @@ The Mumbai cache holds copies of common content. Most requests are served from t
 
 **Cache-Control headers** tell the CDN (and browsers) how to cache:
 
-```
+```http
 Cache-Control: public, max-age=3600          # cache for 1 hour anywhere
 Cache-Control: private, no-cache             # only the user's browser can cache; revalidate every time
 Cache-Control: no-store                      # don't cache at all (sensitive data)
@@ -226,7 +226,7 @@ Cache-Control: no-store                      # don't cache at all (sensitive dat
 
 **ETag** and **Last-Modified** headers let clients revalidate without re-downloading:
 
-```
+```http
 ETag: "abc123"   # if-none-match next time
 ```
 

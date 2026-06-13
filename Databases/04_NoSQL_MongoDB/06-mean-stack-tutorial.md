@@ -210,7 +210,7 @@ This is a roadmap, not a step-by-step build guide. To actually ship:
 3. **Error handling** — central error middleware mapping exceptions to status codes.
 4. **Testing** — Jest for unit, Supertest for HTTP, Playwright for end-to-end.
 5. **Observability** — request logging (`pino`), error reporting (Sentry), metrics (Prometheus or hosted).
-6. **CI/CD** — see [DevOps/06_CICD_and_GitOps/](../../DevOps/06_CICD_and_GitOps/).
+6. **CI/CD** — see [DevOps/06_CICD_and_GitOps/](../../DevOps/06_CICD_and_GitOps/01-cicd-mental-model.md).
 
 ## Summary
 

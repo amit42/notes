@@ -247,7 +247,7 @@ public class Inventory {
 }
 ```
 
-In production, **don't** roll this in memory. Use the database's `UPDATE inventory SET stock = stock - ?, reserved = reserved + ? WHERE sku = ? AND stock - reserved >= ?` — a single-statement conditional update is the right primitive. If you need cross-region availability, that's a system-design concern; see the [Backend tome](../../Backend/) on eventual consistency and saga patterns.
+In production, **don't** roll this in memory. Use the database's `UPDATE inventory SET stock = stock - ?, reserved = reserved + ? WHERE sku = ? AND stock - reserved >= ?` — a single-statement conditional update is the right primitive. If you need cross-region availability, that's a system-design concern; see the [Backend tome](../../Backend/00_Index.md) on eventual consistency and saga patterns.
 
 ## Key sequence — placing an order
 
@@ -353,4 +353,4 @@ Notes:
 
 E-commerce is intentionally the messiest case study in this tome. If you can navigate Amazon, the others are exercises in pattern application.
 
-Next: [Restaurant Management](./05-restaurant-management.md) for a different operational domain, or jump to [Concurrent Systems](../05_Case_Studies_Concurrent_Systems/) for ATM, Stack Overflow, Cricinfo, and Facebook.
+Next: [Restaurant Management](./05-restaurant-management.md) for a different operational domain, or jump to [Concurrent Systems](../06_Case_Studies_Concurrent_Systems/01-atm.md) for ATM, Stack Overflow, Cricinfo, and Facebook.

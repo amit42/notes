@@ -234,7 +234,7 @@ For ALB: add a listener on 80 with a redirect-to-443 rule.
 
 ## HSTS
 
-```
+```http
    Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 ```
 

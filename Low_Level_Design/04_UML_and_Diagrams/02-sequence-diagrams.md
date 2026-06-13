@@ -170,7 +170,7 @@ In an interview these fragments are optional — verbal explanation often suffic
 
 ## A worked example — ATM withdrawal
 
-The sequence for "withdraw cash" in our [ATM case study](../05_Case_Studies_Concurrent_Systems/01-atm.md):
+The sequence for "withdraw cash" in our [ATM case study](../06_Case_Studies_Concurrent_Systems/01-atm.md):
 
 ```
    Customer    CardReader   ATM        Bank        Account     CashDispenser

@@ -137,7 +137,7 @@ If you're publishing for the first time:
 
 - **Building the template:** [§5.3 — SAM and IaC](./03-sam-and-iac.md).
 - **CI for serverless publishing:** [§6.3 — Pipeline Patterns](../06_CICD_and_GitOps/03-pipeline-patterns.md).
-- **Modern alternatives for app distribution:** [§5.8 — Hexagonal Lambda](./08-hexagonal-lambda.md) for code organisation, and the [Architecture chapter](../08_Cloud_Architecture_Patterns/) for full-stack patterns.
+- **Modern alternatives for app distribution:** [§5.8 — Hexagonal Lambda](./08-hexagonal-lambda.md) for code organisation, and the [Architecture chapter](../08_Cloud_Architecture_Patterns/01-well-architected.md) for full-stack patterns.
 
 SAR is one of those AWS services that's perfectly fine and quietly underused. Reach for it when you want a one-click install for someone else's account; reach past it when you want anything more ambitious.
 
