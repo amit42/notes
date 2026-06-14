@@ -44,7 +44,7 @@ The intent is that adding new behaviour shouldn't require editing already-workin
 
 The canonical violation is the **type-switch antipattern**:
 
-```
+```java
 // Violates OCP — every new vehicle type forces edits here
 double feeFor(Vehicle v) {
     if (v.type == CAR) return 4.0;
